@@ -44,9 +44,9 @@
 // Declaration
 #define PP_DETOUR(rettype, hookname, ...)                                      \
     static rettype WINAPI PP_##hookname(__VA_ARGS__);                          \
-    typedef __typeof__(&hookname) PP_##hookname##_sig_t;                       \
+    typedef rettype(WINAPI* PP_##hookname##_sig_t)(__VA_ARGS__);               \
     _Static_assert(                                                            \
-        _Generic(&PP_##hookname, PP_##hookname##_sig_t: 1, default: 0),        \
+        _Generic(&hookname, PP_##hookname##_sig_t: 1, default: 0),             \
         #hookname " detour signature mismatch")
 
 // File API
