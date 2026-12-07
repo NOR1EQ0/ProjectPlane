@@ -123,14 +123,14 @@ typedef struct TrampolineAddressTable {
     PP_DECLFUNCPTR(int, GetLocaleInfoEx, LPCWSTR lpLocaleName, LCTYPE LCType,
                    LPWSTR lpLCData, int cchData);
     PP_DECLFUNCPTR(UINT, GetACP, void);
-} TrampolineAddressTable, *PTrampolineAddressTable;
+} TrampolineAddressTable;
 
 typedef struct Entry {
     LPWSTR DllName;
     LPSTR ProcName;
     LPVOID Detour;
     LPVOID* Trampoline;
-} Entry, *PEntry;
+} Entry;
 #define PP_MAKEENTRY(dll, proc) {L##dll, #proc, &PP_##proc, &(gTAT.proc##_old)}
 
 // Global variable
@@ -197,8 +197,8 @@ static HANDLE WINAPI PP_CreateFileW(LPCWSTR lpFileName, DWORD dwDesiredAccess,
 
 int installHooks() {
     MH_STATUS status;
-    const PEntry end = gEntries + gEntryCount;
-    for (PEntry entry = gEntries; entry < end; entry++) {
+    const Entry* end = gEntries + gEntryCount;
+    for (const Entry* entry = gEntries; entry < end; entry++) {
         status = MH_CreateHookApi(entry->DllName, entry->ProcName,
                                   entry->Detour, entry->Trampoline);
     }
