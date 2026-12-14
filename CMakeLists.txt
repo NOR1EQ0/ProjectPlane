@@ -10,6 +10,10 @@ if(NOT WIN32)
     message(FATAL_ERROR "This project is a Windows-only program")
 endif()
 
+if(MSVC)
+    add_compile_options(/sdl)
+endif()
+
 # Acquires EUI-NEO through cmake/findEUI_NEO.cmake, which provides the
 # `eui_neo` target (and the `eui::neo` alias) used below.
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
@@ -23,4 +27,3 @@ add_library(PPLoader MODULE src/loader.c)
 target_link_libraries(PPLoader PRIVATE minhook::minhook)
 
 eui_neo_configure_app(ProjectPlane)
-
