@@ -11,7 +11,9 @@ if(NOT WIN32)
 endif()
 
 if(MSVC)
-    add_compile_options(/sdl)
+    add_compile_options(
+        /sdl /we4313 /we4473 /we4477 /we4715 /we4716
+    )
 endif()
 
 # Acquires EUI-NEO through cmake/findEUI_NEO.cmake, which provides the
