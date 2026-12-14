@@ -58,12 +58,6 @@ PP_DETOUR(HANDLE, CreateFileW, LPCWSTR lpFileName, DWORD dwDesiredAccess,
           DWORD dwShareMode, LPSECURITY_ATTRIBUTES lpSecurityAttributes,
           DWORD dwCreationDisposition, DWORD dwFlagsAndAttributes,
           HANDLE hTemplateFile);
-PP_DETOUR(HANDLE, CreateFile2, LPCWSTR lpFileName, DWORD dwDesiredAccess,
-          DWORD dwShareMode, DWORD dwCreationDisposition,
-          LPCREATEFILE2_EXTENDED_PARAMETERS pCreateExParams);
-PP_DETOUR(HANDLE, CreateFile3, LPCWSTR lpFileName, DWORD dwDesiredAccess,
-          DWORD dwShareMode, DWORD dwCreationDisposition,
-          LPCREATEFILE3_EXTENDED_PARAMETERS pCreateExParams);
 
 // Language ID
 PP_DETOUR(LANGID, GetSystemDefaultLangID, void);
@@ -104,10 +98,6 @@ typedef struct TrampolineAddressTable {
                    LPSECURITY_ATTRIBUTES lpSecurityAttributes,
                    DWORD dwCreationDisposition, DWORD dwFlagsAndAttributes,
                    HANDLE hTemplateFile);
-    PP_DECLFUNCPTR(HANDLE, CreateFile2, LPCWSTR lpFileName,
-                   DWORD dwDesiredAccess, DWORD dwShareMode,
-                   DWORD dwCreationDisposition,
-                   LPCREATEFILE2_EXTENDED_PARAMETERS pCreateExParams);
     PP_DECLFUNCPTR(LANGID, GetSystemDefaultLangID, void);
     PP_DECLFUNCPTR(LANGID, GetUserDefaultLangID, void);
     PP_DECLFUNCPTR(LCID, GetSystemDefaultLCID, void);
